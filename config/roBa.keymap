@@ -182,8 +182,8 @@
         FUNCTION {
             display-name = "FUNCTION";
             bindings = <
-&kp ESC &kp LT    &kp GT    &kp LBRC  &kp RBRC                          &kp F1  &kp F2  &kp F3  &kp F4  &kp F5
-&kp AT  &kp HASH  &kp DLLR  &kp AMPS  &kp INT_YEN  &trans      &kp F13  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10
+&kp ESC &kp LPAR  &kp RPAR  &kp LBRC  &kp RBRC                          &kp F1  &kp F2  &kp F3  &kp F4  &kp F5
+&kp AT  &kp HASH  &kp DLLR  &kp AMPS  &kp LA(BSLH) &trans      &kp F13  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10
 &trans  &kp CARET &kp TILDE &kp LBKT  &kp RBKT     &trans      &trans   &trans  &trans  &trans  &trans  &kp F11
 &trans  &trans    &trans    &trans    &trans       &trans      &trans   &trans                          &kp F12
             >;
