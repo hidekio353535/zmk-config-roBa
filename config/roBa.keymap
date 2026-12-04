@@ -171,6 +171,14 @@
             bindings = <&kp DOT>, <&kp GT>;
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
+
+        // 説明: Shift を押すと &kp EXCL（簡単マッピングで作成）
+        sm_minus_excl: sm_minus_excl {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp MINUS>, <&kp EXCL>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
     };
 
     keymap {
@@ -179,7 +187,7 @@
         default_layer {
             bindings = <
 &kp Q             &kp W         &kp E         &kp R                        &kp T                                                          &kp Y        &kp U  &kp I            &kp O       &kp P
-&kp A             &kp S         &kp D         &kp F                        &kp G        &kp LS(LG(S))                      &kp MINUS      &kp H        &kp J  &kp K            &kp L       &kp SQT
+&kp A             &kp S         &kp D         &kp F                        &kp G        &kp LS(LG(S))                      &kp SQT        &kp H        &kp J  &kp K            &kp L       &sm_minus_excl
 &mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                        &kp B        &kp TAB                            &kp SEMICOLON  &kp N        &kp M  &sm_comma_lt     &sm_dot_gt  &kp SLASH
 &kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &kp SPACE               &lt 3 LANG2  &lt_to_layer_0 2 LANG1      &kp BACKSPACE  &lt 1 ENTER                             &kp BSPC
             >;
