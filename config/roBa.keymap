@@ -108,6 +108,14 @@
             display-name = "Pair angle brackets";
             bindings = <&macro_tap &kp LESS_THAN &kp GREATER_THAN &kp LEFT>;
         };
+
+        // 説明: 丸かっこ () を打ち、カーソルをかっこの間に戻します。
+        pair_paren: pair_paren {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            display-name = "Paren Pair";
+            bindings = <&macro_tap &kp LPAR &kp RPAR &kp LEFT>;
+        };
     };
 
     behaviors {
@@ -182,9 +190,9 @@
         FUNCTION {
             display-name = "FUNCTION";
             bindings = <
-&kp ESC &pair_brace    &pair_angle  &pair_bracket  &kp EXCL                          &kp F1  &kp F2  &kp F3  &kp F4  &kp F5
+&kp ESC &pair_paren    &pair_brace  &pair_angle    &pair_bracket                     &kp F1  &kp F2  &kp F3  &kp F4  &kp F5
 &kp AT  &kp HASH       &kp DLLR     &kp AMPS       &kp LA(Y)    &trans      &kp F13  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10
-&trans  &kp CARET      &kp TILDE    &kp LBKT       &kp RBKT     &trans      &trans   &trans  &trans  &trans  &trans  &kp F11
+&trans  &kp CARET      &kp TILDE    &kp !          &kp |        &trans      &trans   &trans  &trans  &trans  &trans  &kp F11
 &trans  &trans         &trans       &trans         &trans       &trans      &trans   &trans                          &kp F12
             >;
         };
