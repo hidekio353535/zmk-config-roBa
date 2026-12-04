@@ -4,6 +4,10 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: kumamuk-git
       url-base: https://github.com/kumamuk-git
+    - name: zzeneg
+      url-base: https://github.com/zzeneg
+    - name: amunds1-dev
+      url-base: https://github.com/amunds1-dev
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -12,5 +16,13 @@ manifest:
     - name: zmk-pmw3610-driver
       remote: kumamuk-git
       revision: main
+    # Raw HID（USB・BLE）の通り道。単体では何も送らない
+    - name: zmk-raw-hid
+      remote: zzeneg
+      revision: 6a37765dfab6197292e7a9f47305dcf87386d56a
+    # レイヤーが変わるたびに Raw HID で番号を送る（roBa Typing が受け取る）
+    - name: zmk-layer-overlay
+      remote: amunds1-dev
+      revision: 09952901aea87c64008d7e6c4a001ab6f82c01b5
   self:
     path: config
