@@ -46,7 +46,7 @@
         };
 
         double_quotation {
-            bindings = <&kp DOUBLE_QUOTES>;
+            bindings = <&pair_dqt>;
             key-positions = <20 21>;
         };
 
@@ -63,6 +63,43 @@
             bindings = <&to 0 &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
             label = "TO_LAYER_0";
         };
+
+        // 括弧・引用符を対で入力し、カーソルを1つ戻すマクロ
+        pair_sqt: pair_sqt {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            display-name = "Pair ''";
+            bindings = <&macro_tap &kp SQT &kp SQT &kp LEFT>;
+        };
+
+        pair_dqt: pair_dqt {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            display-name = "Pair \"\"";
+            bindings = <&macro_tap &kp DOUBLE_QUOTES &kp DOUBLE_QUOTES &kp LEFT>;
+        };
+
+        pair_angle: pair_angle {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            display-name = "Pair <>";
+            bindings = <&macro_tap &kp LESS_THAN &kp GREATER_THAN &kp LEFT>;
+        };
+
+        // 日本語入力中は「」になる
+        pair_bracket: pair_bracket {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            display-name = "Pair []";
+            bindings = <&macro_tap &kp LEFT_BRACKET &kp RIGHT_BRACKET &kp LEFT>;
+        };
+
+        pair_brace: pair_brace {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            display-name = "Pair {}";
+            bindings = <&macro_tap &kp LEFT_BRACE &kp RIGHT_BRACE &kp LEFT>;
+        };
     };
 
     behaviors {
@@ -74,6 +111,24 @@
             #binding-cells = <2>;
             tapping-term-ms = <200>;
         };
+
+        // ' → ''、Shift+' → ""
+        sqt_pair: sqt_pair {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            display-name = "' / \" pair";
+            bindings = <&pair_sqt>, <&pair_dqt>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        // , はそのまま、Shift+, → <>
+        comma_angle: comma_angle {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            display-name = ", / <> pair";
+            bindings = <&kp COMMA>, <&pair_angle>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
     };
 
     keymap {
@@ -82,8 +137,8 @@
         default_layer {
             bindings = <
 &kp Q             &kp W         &kp E         &kp R                        &kp T                                                          &kp Y        &kp U  &lt 5 I    &kp O    &kp P
-&kp A             &kp S         &kp D         &kp F                        &kp G        &kp LS(LG(S))                      &kp MINUS      &kp H        &kp J  &kp K      &kp L    &kp SQT
-&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                        &kp B        &kp COLON                          &kp SEMICOLON  &kp N        &kp M  &kp COMMA  &kp DOT  &kp SLASH
+&kp A             &kp S         &kp D         &kp F                        &kp G        &kp LS(LG(S))                      &kp MINUS      &kp H        &kp J  &kp K      &kp L    &sqt_pair
+&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                        &kp B        &kp COLON                          &kp SEMICOLON  &kp N        &kp M  &comma_angle  &kp DOT  &kp SLASH
 &kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_layer_0 6 INT_HENKAN  &lt 2 SPACE  &lt_to_layer_0 3 INT_MUHENKAN      &kp BACKSPACE  &lt 1 ENTER                             &kp DEL
             >;
 
@@ -103,7 +158,7 @@
             bindings = <
 &kp MINUS                   &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp PLUS                                                   &kp CARET         &kp AMPERSAND      &kp TILDE       &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS
 &kp SLASH                   &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp ASTERISK  &kp LC(LA(KP_NUMBER_0))      &kp UNDERSCORE  &kp EXCLAMATION   &kp AT_SIGN        &kp HASH        &kp DOLLAR            &kp PERCENT
-&mt LEFT_SHIFT KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PERIOD    &kp EQUAL                    &trans          &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_BRACE  &kp RIGHT_BRACE       &kp BACKSLASH
+&mt LEFT_SHIFT KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PERIOD    &kp EQUAL                    &trans          &pair_bracket  &kp RIGHT_BRACKET  &pair_brace  &kp RIGHT_BRACE       &kp BACKSLASH
 &trans                      &trans           &trans           &trans           &trans        &trans                       &trans          &trans                                                                     &kp PIPE
             >;
         };
