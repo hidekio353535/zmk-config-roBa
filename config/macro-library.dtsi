@@ -1,0 +1,112 @@
+// roBa Typing のマクロライブラリ。ビルドには含めない（キーに割り当てるとき、アプリが定義を keymap に写す）
+
+/ {
+    macros {
+        // 説明: 基本レイヤー0に戻ってから、指定したキーを1回入力する。
+        to_layer_0: to_layer_0 {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            bindings = <&to 0 &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
+            label = "TO_LAYER_0";
+        };
+
+        // 括弧・引用符を対で入力し、カーソルを1つ戻すマクロ
+        // 説明: '' を入力し、カーソルを引用符の間に戻す。
+        pair_sqt: pair_sqt {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            display-name = "Pair single quotes";
+            bindings = <&macro_tap &kp SQT &kp SQT &kp LEFT>;
+        };
+
+        // 説明: "" を入力し、カーソルを引用符の間に戻す。
+        pair_dqt: pair_dqt {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            display-name = "Pair double quotes";
+            bindings = <&macro_tap &kp DOUBLE_QUOTES &kp DOUBLE_QUOTES &kp LEFT>;
+        };
+
+        // 説明: <> を入力し、カーソルを括弧の間に戻す。
+        pair_angle: pair_angle {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            display-name = "Pair angle brackets";
+            bindings = <&macro_tap &kp LESS_THAN &kp GREATER_THAN &kp LEFT>;
+        };
+
+        // 日本語入力中は「」になる
+        // 説明: [] を入力し、カーソルを括弧の間に戻す（日本語入力中は「」）。
+        pair_bracket: pair_bracket {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            display-name = "Pair square brackets";
+            bindings = <&macro_tap &kp LEFT_BRACKET &kp RIGHT_BRACKET &kp LEFT>;
+        };
+
+        // 説明: {} を入力し、カーソルを括弧の間に戻す。
+        pair_brace: pair_brace {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            display-name = "Pair curly braces";
+            bindings = <&macro_tap &kp LEFT_BRACE &kp RIGHT_BRACE &kp LEFT>;
+        };
+
+        // 説明: 丸かっこ () を打ち、カーソルをかっこの間に戻します。
+        pair_paren: pair_paren {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            display-name = "Paren Pair";
+            bindings = <&macro_tap &kp LPAR &kp RPAR &kp LEFT>;
+        };
+
+        copy_paste: copy_paste {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &kp LG(C) &kp LG(V)>;
+        };
+    };
+
+    behaviors {
+        // 説明: 長押しの間は指定レイヤーに切り替え、タップでレイヤー0に戻ってキーを入力する。
+        lt_to_layer_0: lt_to_layer_0 {
+            compatible = "zmk,behavior-hold-tap";
+            label = "LAYER_TAP_TO_0";
+            bindings = <&mo>, <&to_layer_0>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+        };
+
+        // レイヤー6用: '' / Shift で ""
+        // 説明: '' を対で入力する。Shift を押しながらだと "" になる。
+        sqt_pair: sqt_pair {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            display-name = "Quote pair";
+            bindings = <&pair_sqt>, <&pair_dqt>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        // MOUSEレイヤー用: タップで中クリック、長押しでスクロールレイヤー
+        // 説明: タップでマウスボタンをクリック、長押しの間は指定レイヤーに切り替える。
+        lt_mkp: lt_mkp {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            display-name = "Layer or mouse button";
+            bindings = <&mo>, <&mkp>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <150>;
+        };
+
+        // レイヤー6用: {} / Shift で <>
+        // 説明: {} を対で入力する。Shift を押しながらだと <> になる。
+        brace_angle_pair: brace_angle_pair {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            display-name = "Brace or angle pair";
+            bindings = <&pair_brace>, <&pair_angle>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+    };
+};
