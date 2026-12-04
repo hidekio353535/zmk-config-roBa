@@ -68,21 +68,21 @@
         pair_sqt: pair_sqt {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            display-name = "Pair ''";
+            display-name = "Pair single quotes";
             bindings = <&macro_tap &kp SQT &kp SQT &kp LEFT>;
         };
 
         pair_dqt: pair_dqt {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            display-name = "Pair \"\"";
+            display-name = "Pair double quotes";
             bindings = <&macro_tap &kp DOUBLE_QUOTES &kp DOUBLE_QUOTES &kp LEFT>;
         };
 
         pair_angle: pair_angle {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            display-name = "Pair <>";
+            display-name = "Pair angle brackets";
             bindings = <&macro_tap &kp LESS_THAN &kp GREATER_THAN &kp LEFT>;
         };
 
@@ -90,14 +90,14 @@
         pair_bracket: pair_bracket {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            display-name = "Pair []";
+            display-name = "Pair square brackets";
             bindings = <&macro_tap &kp LEFT_BRACKET &kp RIGHT_BRACKET &kp LEFT>;
         };
 
         pair_brace: pair_brace {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            display-name = "Pair {}";
+            display-name = "Pair curly braces";
             bindings = <&macro_tap &kp LEFT_BRACE &kp RIGHT_BRACE &kp LEFT>;
         };
     };
@@ -116,7 +116,7 @@
         sqt_pair: sqt_pair {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
-            display-name = "' / \" pair";
+            display-name = "Quote pair";
             bindings = <&pair_sqt>, <&pair_dqt>;
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
@@ -125,7 +125,7 @@
         comma_angle: comma_angle {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
-            display-name = ", / <> pair";
+            display-name = "Comma or angle pair";
             bindings = <&kp COMMA>, <&pair_angle>;
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
