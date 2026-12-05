@@ -33,7 +33,7 @@
 
 &zip_temp_layer {
     require-prior-idle-ms = <300>;
-    excluded-positions = <6 7 8 15 18 19 20 22 23 24 25 26 34 35 36 37 38 39 41>;
+    excluded-positions = <5 6 7 8 15 17 18 19 20 21 22 23 24 25 26 34 35 36 37 38 39 41>;
 };
 
 / {
@@ -271,8 +271,8 @@
         // 修飾キー・親指のレイヤーキー・I(スクロール)・ショートカットは &trans のまま
         MOUSE {
             bindings = <
-&to_layer_0 Q  &to_layer_0 W  &to_layer_0 E  &to_layer_0 R  &to_layer_0 T                                      &none                  &mouse_copy_word          &mouse_copy_line     &mouse_copy_drag &none
-&to_layer_0 A  &to_layer_0 S  &to_layer_0 D  &to_layer_0 F  &to_layer_0 G      &trans               &none                  &none          &mkp MB1  &lt_mkp 5 MB3                           &mkp MB2         &none
+&to_layer_0 Q  &to_layer_0 W  &to_layer_0 E  &to_layer_0 R  &to_layer_0 T                                      &to 0                  &mouse_copy_word          &mouse_copy_line     &mouse_copy_drag &none
+&to_layer_0 A  &to_layer_0 S  &to_layer_0 D  &to_layer_0 F  &to_layer_0 G      &trans               &none                  &to 0          &mkp MB1  &lt_mkp 5 MB3                           &mkp MB2         &to 0
 &kp LG(Z)      &kp LG(X)      &kp LG(C)      &kp LG(V)      &kp LS(LG(Z))      &to_layer_0 COLON    &none                  &none          &none                     &none                         &none            &none
 &trans         &trans         &trans         &trans         &trans             &trans               &to_layer_0 BACKSPACE  &trans                                                                             &none
             >;
