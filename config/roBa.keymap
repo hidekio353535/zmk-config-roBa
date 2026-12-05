@@ -6,6 +6,13 @@
 &mt {
     flavor = "balanced";
     quick-tap-ms = <0>;
+    // ほかのキーを押してから 150ms 以内なら、長押しでもタップ（速く打っているときの誤った Shift を防ぐ）
+    require-prior-idle-ms = <150>;
+};
+
+&lt {
+    // ほかのキーを押してから 150ms 以内なら、長押しでもタップ（速く打っているときの誤ったレイヤー切り替えを防ぐ）
+    require-prior-idle-ms = <150>;
 };
 
 &trackball {
@@ -33,7 +40,7 @@
 
 &zip_temp_layer {
     require-prior-idle-ms = <1000>;
-    excluded-positions = <5 6 7 8 15 17 18 19 20 21 22 23 24 25 26 34 35 36 37 38 39 41>;
+    excluded-positions = <5 6 7 8 9 15 16 17 18 19 20 21 22 23 24 25 26 28 29 30 31 32 33 34 35 36 37 38 39 41 42>;
 };
 
 / {
@@ -76,6 +83,25 @@
         double_quotation_pair {
             bindings = <&pair_dqt>;
             key-positions = <20 21>;
+            layers = <6>;
+        };
+
+        // レイヤー6（Space の長押し）で 2 つ同時に押したときだけ動く（1 つ押しただけで動かないよう、キーから移した）
+        bootloader {
+            bindings = <&bootloader>;
+            key-positions = <28 33>;
+            layers = <6>;
+        };
+
+        bt_clear {
+            bindings = <&bt BT_CLR>;
+            key-positions = <32 33>;
+            layers = <6>;
+        };
+
+        bt_clear_all {
+            bindings = <&bt BT_CLR_ALL>;
+            key-positions = <33 42>;
             layers = <6>;
         };
 
@@ -178,6 +204,9 @@
 
             #binding-cells = <2>;
             tapping-term-ms = <200>;
+            // かなを押したまま次のキーを押しても、200ms までは NUM にしない（既定の hold-preferred だと、速く打つと次の文字が NUM の数字・なしになる）
+            flavor = "tap-preferred";
+            require-prior-idle-ms = <150>;
         };
 
         // MOUSEレイヤー用: タップで中クリック、長押しでスクロールレイヤー
@@ -242,25 +271,25 @@
             bindings = <
 &kp ESC &pair_paren    &pair_brace  &pair_angle    &pair_bracket                     &kp F1  &kp F2  &kp F3  &kp F4  &kp F5
 &kp AT  &kp HASH       &kp DLLR     &kp AMPS       &kp LA(Y)    &trans      &kp F13  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10
-&trans  &kp CARET      &kp TILDE    &kp EXCL       &kp PIPE     &trans      &none    &none   &none   &none   &none   &kp F11
+&trans  &kp CARET      &kp TILDE    &kp EXCL       &kp PIPE     &trans      &trans    &trans   &trans   &trans   &trans   &kp F11
 &trans  &trans         &trans       &trans         &trans       &trans      &trans   &trans                          &kp F12
             >;
         };
 
         NUM {
             bindings = <
-&none                       &none            &none            &none            &none                                                      &kp PLUS          &kp N1             &kp N2          &kp N3                &kp N0
-&none                       &none            &none            &none            &none         &trans                       &kp MINUS       &kp PRCNT         &kp N4             &kp N5          &kp N6                &kp STAR
-&none                       &none            &none            &none            &none         &trans                       &kp EQUAL       &none             &kp N7             &kp N8          &kp N9                &kp SLASH
+&trans                      &trans           &trans           &trans           &trans                                                     &kp PLUS          &kp N1             &kp N2          &kp N3                &kp N0
+&trans                      &trans           &trans           &trans           &trans        &trans                       &kp MINUS       &kp PRCNT         &kp N4             &kp N5          &kp N6                &kp STAR
+&trans                      &trans           &trans           &trans           &trans        &trans                       &kp EQUAL       &none             &kp N7             &kp N8          &kp N9                &kp SLASH
 &trans                      &trans           &trans           &trans           &trans        &trans                       &trans          &trans                                                                     &none
             >;
         };
 
         ARROW {
             bindings = <
-&kp ESCAPE      &kp LC(LS(TAB))         &kp UP_ARROW    &kp LC(TAB)              &none                        &none   &none     &kp UP            &none      &none
+&kp ESCAPE      &kp LC(LS(TAB))         &kp UP_ARROW    &kp LC(TAB)              &trans                        &none   &none     &kp UP            &none      &none
 &kp HOME        &kp LEFT_ARROW          &kp DOWN_ARROW  &kp RIGHT_ARROW          &kp END  &trans      &none   &none   &kp LEFT  &kp LS(LG(V))     &kp RIGHT  &none
-&kp LEFT_SHIFT  &kp LG(LS(LEFT_ARROW))  &none           &kp LG(LS(RIGHT_ARROW))  &none    &trans      &none   &none   &none     &kp DOWN          &none      &none
+&kp LEFT_SHIFT  &kp LG(LS(LEFT_ARROW))  &trans           &kp LG(LS(RIGHT_ARROW))  &trans    &trans      &none   &none   &none     &kp DOWN          &none      &none
 &trans          &trans                  &trans          &trans                   &trans   &trans      &trans  &kp RET                                        &none
             >;
 
@@ -271,10 +300,10 @@
         // 修飾キー・親指のレイヤーキー・I(スクロール)・ショートカットは &trans のまま
         MOUSE {
             bindings = <
-&to_layer_0 Q  &to_layer_0 W  &to_layer_0 E  &to_layer_0 R  &to_layer_0 T                                      &to 0                  &mouse_copy_word          &mouse_copy_line     &mouse_copy_drag &none
-&to_layer_0 A  &to_layer_0 S  &to_layer_0 D  &to_layer_0 F  &to_layer_0 G      &trans               &none                  &to 0          &mkp MB1  &lt_mkp 5 MB3                           &mkp MB2         &to 0
-&kp LG(Z)      &kp LG(X)      &kp LG(C)      &kp LG(V)      &kp LS(LG(Z))      &to_layer_0 COLON    &none                  &none          &none                     &none                         &none            &none
-&trans         &trans         &trans         &trans         &trans             &trans               &to_layer_0 BACKSPACE  &trans                                                                             &none
+&to_layer_0 Q  &to_layer_0 W  &to_layer_0 E  &to_layer_0 R  &to_layer_0 T                                      &to 0                  &mouse_copy_word          &mouse_copy_line     &mouse_copy_drag &to 0
+&to_layer_0 A  &to_layer_0 S  &to_layer_0 D  &to_layer_0 F  &to_layer_0 G      &trans               &to 0                  &to 0          &mkp MB1  &lt_mkp 5 MB3                           &mkp MB2         &to 0
+&kp LG(Z)      &kp LG(X)      &kp LG(C)      &kp LG(V)      &kp LS(LG(Z))      &to_layer_0 COLON    &to 0                  &to 0          &to 0                     &to 0                         &to 0            &to 0
+&trans         &trans         &trans         &trans         &trans             &trans               &to_layer_0 BACKSPACE  &trans                                                                             &to 0
             >;
         };
 
@@ -290,9 +319,9 @@
         layer_6 {
             bindings = <
 &trans  &trans        &trans        &trans        &trans                           &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
-&trans  &trans        &trans        &trans        &trans  &trans      &trans       &trans        &trans        &trans        &trans        &trans
-&trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &trans  &trans      &bootloader  &trans        &trans        &trans        &trans        &bt BT_CLR
-&trans  &trans        &trans        &trans        &trans  &trans      &trans       &trans                                                  &bt BT_CLR_ALL
+&trans  &kp LS(LG(N4))        &trans        &trans        &trans  &trans      &trans       &trans        &trans        &trans        &trans        &trans
+&trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &trans  &trans      &trans  &trans        &trans        &trans        &trans        &trans
+&trans  &trans        &trans        &trans        &trans  &trans      &trans       &trans                                                  &trans
             >;
         };
     };
