@@ -9,7 +9,7 @@
 };
 
 &trackball {
-    automouse-layer = <4>;
+    // roba: 一時レイヤーを使う間は外す automouse-layer = <4>;
     scroll-layers = <5>;
 
     // arrows {
@@ -25,6 +25,23 @@
     //     tap-ms = <5>;
     // };
 };
+
+// roba: 一時レイヤー（オートマウス）ここから。roBa Typing の設定で切り替えます
+// トラックボールを動かすとレイヤー 4 に入り、止めて 5000 ミリ秒で抜ける。excluded-positions 以外のキーを押すとすぐ抜ける。
+// 最後の打鍵から 300 ミリ秒は入らない。ドライバのオートマウス（&trackball の automouse-layer）は使わない。
+#include <input/processors.dtsi>
+
+&zip_temp_layer {
+    require-prior-idle-ms = <300>;
+    excluded-positions = <15 18 19 20 22 23 24 25 26 34 35 36 37 38 39 41>;
+};
+
+/ {
+    trackball_listener {
+        input-processors = <&zip_temp_layer 4 5000>;
+    };
+};
+// roba: 一時レイヤー（オートマウス）ここまで
 
 / {
     combos {
